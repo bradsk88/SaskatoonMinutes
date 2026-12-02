@@ -700,6 +700,68 @@ main {
     margin-bottom: 0.5rem;
 }
 
+/* The title shares its line with the "jump to a time" control. */
+.meeting-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+}
+
+.meeting-title-row h1 {
+    flex: 1 1 auto;
+}
+
+/* Borrows .timestamp-link's pill: a time field plus a play button. */
+.timestamp-jump {
+    display: inline-flex;
+    align-items: center;
+    background: #ede9fe;
+    border-radius: 999px;
+    padding: 0.1rem 0.15rem 0.1rem 0.65rem;
+    flex-shrink: 0;
+}
+
+.timestamp-jump input {
+    width: 5.5em;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-video);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.timestamp-jump input::placeholder {
+    color: var(--color-video);
+    opacity: 0.5;
+}
+
+.timestamp-jump input.invalid {
+    text-decoration: wavy underline #dc2626;
+}
+
+.timestamp-jump:focus-within {
+    box-shadow: 0 0 0 2px var(--color-video);
+}
+
+.timestamp-jump button {
+    background: transparent;
+    color: var(--color-video);
+    border: none;
+    border-radius: 999px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.timestamp-jump button:hover {
+    background: #ddd6fe;
+}
+
 /* Explains the "Not discussed" badge in text, once per agenda. */
 .agenda-legend {
     color: var(--color-text-muted);
@@ -2445,6 +2507,20 @@ footer a:hover {
     }
 
     .timestamp-link:hover {
+        background: #3b2d70;
+    }
+
+    .timestamp-jump {
+        background: #2e2459;
+    }
+
+    .timestamp-jump input,
+    .timestamp-jump input::placeholder,
+    .timestamp-jump button {
+        color: #a78bfa;
+    }
+
+    .timestamp-jump button:hover {
         background: #3b2d70;
     }
 

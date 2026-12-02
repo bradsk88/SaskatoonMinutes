@@ -452,3 +452,20 @@ class TestACardRowIsClickableForItsWholeHeight:
         rule = self._rule(_read(CSS), ".topic-content {")
         assert "margin: 0 -" in rule
 
+
+
+class TestTheTitleRowOffersAJumpToAnyTime:
+    """A field beside the title takes a typed time and plays from it."""
+
+    def test_control_sits_beside_the_title_when_there_is_video(self):
+        src = _read(MEETING)
+        assert "data.video_url ? timestampJumpHtml() : ''" in src
+        assert 'class="meeting-title-row"' in src
+
+    def test_typed_time_plays_exactly_with_no_lead_in(self):
+        assert "seekVideo(ms, 0)" in _read(MEETING)
+
+    def test_control_is_styled_like_the_timestamp_buttons(self):
+        css = _read(CSS)
+        assert ".timestamp-jump {" in css
+        assert ".timestamp-jump button:hover" in css
