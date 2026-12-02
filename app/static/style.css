@@ -748,6 +748,9 @@ main {
 }
 
 .timestamp-jump button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
     color: var(--color-video);
     border: none;
@@ -1143,6 +1146,16 @@ main {
 
 .timestamp-link:hover {
     background: #ddd6fe;
+}
+
+/* The drawn play triangle (PLAY_ICON). The small drop below the
+   baseline lines its middle up with the middle of the digits. */
+.play-icon {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    fill: currentColor;
+    vertical-align: -0.05em;
 }
 
 /* The item play button, moved below the speakers when it points at

@@ -51,6 +51,13 @@
     let currentItems = [];
     let sortByVideo = true;
 
+    // The play triangle, drawn rather than typed. The text glyph (&#9654;)
+    // sat on the baseline and off to one side, so it never looked
+    // centred. The triangle is nudged right of its box so it looks
+    // centred, since its visual weight sits on its flat left side.
+    const PLAY_ICON = '<svg class="play-icon" viewBox="0 0 10 10" aria-hidden="true">'
+        + '<path d="M2 1L9 5L2 9Z"/></svg>';
+
     // Same category set as the index filter (must match _TOPIC_CATEGORIES keys).
     const ALL_CATEGORIES = [
         { label: 'Homelessness', slug: 'cat-homelessness' },
@@ -287,7 +294,7 @@
             <form class="timestamp-jump" onsubmit="jumpToTypedTimestamp(event)">
                 <input type="text" inputmode="numeric" placeholder="1:23:45"
                        aria-label="Video time (h:mm:ss)" autocomplete="off">
-                <button type="submit" title="Play from this time" aria-label="Play from this time">&#9654;</button>
+                <button type="submit" title="Play from this time" aria-label="Play from this time">${PLAY_ICON}</button>
             </form>
         `;
     }
@@ -588,7 +595,7 @@
             const stanceHtml = p.time_start_ms != null
                 ? `<button class="badge speaker-stance ${stanceClass} speaker-play"`
                   + ` onclick="seekVideo(${p.time_start_ms})"`
-                  + ` title="Jump to where ${escapeHtml(p.name)} spoke">&#9654; ${stanceLabel}</button>`
+                  + ` title="Jump to where ${escapeHtml(p.name)} spoke">${PLAY_ICON} ${stanceLabel}</button>`
                 : `<span class="badge speaker-stance ${stanceClass}">${stanceLabel}</span>`;
             const timeHtml = p.time_start_ms != null
                 ? `<span class="speaker-time">${formatTimestamp(p.time_start_ms)}</span>`
@@ -753,7 +760,7 @@
                 <div class="item-header">
                     <button class="timestamp-link" onclick="seekVideo(${s.start_ms})"
                         data-tooltip="Jump to this topic in the video">
-                        &#9654; ${formatTimestamp(s.start_ms)}
+                        ${PLAY_ICON} ${formatTimestamp(s.start_ms)}
                     </button>
                     <span class="item-title">${escapeHtml(s.title)}</span>
                 </div>
@@ -812,7 +819,7 @@
             if (questionsMs === null) {
                 playBtnHtml = `<button class="timestamp-link" onclick="seekVideo(${item.time_start_ms})"
                      data-tooltip="Jump to this item in the video">
-                     &#9654; ${item.time_start_formatted}
+                     ${PLAY_ICON} ${item.time_start_formatted}
                    </button>`;
             }
         }
@@ -880,7 +887,7 @@
             ${questionsMs !== null ? `<div class="council-jump">
                 <button class="timestamp-link" onclick="seekVideo(${questionsMs})"
                     data-tooltip="Skip the guest speakers — jump to council's questions and debate">
-                    &#9654; ${formatTimestamp(questionsMs)} &middot; what council had to say
+                    ${PLAY_ICON} ${formatTimestamp(questionsMs)} &middot; what council had to say
                 </button>
             </div>` : ''}
             ${toggleHtml}
@@ -901,7 +908,7 @@
             const playHtml = item.time_start_ms !== null
                 ? `<button class="timestamp-link" onclick="seekVideo(${item.time_start_ms})"
                      data-tooltip="Jump to this point in the video">
-                     &#9654; ${item.time_start_formatted}
+                     ${PLAY_ICON} ${item.time_start_formatted}
                    </button>`
                 : '';
             return `<li class="routine-row">
