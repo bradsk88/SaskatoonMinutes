@@ -2083,7 +2083,9 @@ a.topic-link:hover {
     position: relative;
 }
 
-[data-tooltip]:not(.badge) {
+/* Buttons are left out: they already look clickable, and the dotted
+   line drew under the play pills. */
+[data-tooltip]:not(.badge):not(button) {
     cursor: help;
     border-bottom: 1px dotted currentColor;
 }
