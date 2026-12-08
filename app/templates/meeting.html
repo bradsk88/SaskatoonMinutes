@@ -10,7 +10,10 @@
 
     <div id="video-section" class="video-section" style="display: none;">
         <div class="video-container">
-            <iframe id="video-frame" src="" allowfullscreen></iframe>
+            <!-- eSCRIBE's player page is a little taller than the video
+                 (a credit line sits under it), so the frame could scroll
+                 and swallowed mouse-wheel ticks meant for the page. -->
+            <iframe id="video-frame" src="" scrolling="no" allowfullscreen></iframe>
         </div>
         <div id="video-loading" class="video-loading-bar" style="display: none;">
             Jumping to timestamp...

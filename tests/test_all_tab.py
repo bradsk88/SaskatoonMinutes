@@ -44,3 +44,25 @@ def test_all_tab_leaves_out_the_future_tab():
 
 def test_footer_links_the_source():
     assert "https://github.com/bradsk88/SaskatoonMinutes" in _read(BASE)
+
+
+def test_all_tab_hides_cards_a_filter_does_not_match():
+    html = _read(INDEX)
+    body = html[html.index("function applyFilters()"):]
+    body = body[:body.index("function resetMeetingList")]
+    assert "activeTypeSlug === 'all'" in body
+    assert "'meeting-card-hidden'" in body
+
+
+def test_hidden_card_rule_outranks_the_card_display_rule():
+    css = open(os.path.join(ROOT, "app", "static", "style.css"), encoding="utf-8").read()
+    rule = re.search(r"\.meeting-card\.meeting-card-hidden\s*\{[^}]*\}", css)
+    assert rule and "display: none" in rule.group(0)
+
+
+def test_video_frame_does_not_scroll():
+    # eSCRIBE's player page overflows the frame; a scrollable frame
+    # swallows mouse-wheel ticks meant for the page.
+    html = _read(os.path.join(ROOT, "app", "templates", "meeting.html"))
+    frame = re.search(r'<iframe id="video-frame"[^>]*>', html).group(0)
+    assert 'scrolling="no"' in frame

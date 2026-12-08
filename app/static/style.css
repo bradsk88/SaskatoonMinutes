@@ -455,6 +455,12 @@ nav {
     display: none;
 }
 
+/* The All tab hides non-matching cards instead of collapsing them.
+   Doubled class: .meeting-card's own display rule comes later. */
+.meeting-card.meeting-card-hidden {
+    display: none;
+}
+
 /* Cancelled meeting card */
 .meeting-card-cancelled {
     opacity: 0.6;

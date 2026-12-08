@@ -1287,9 +1287,13 @@
 
     function applyFilters() {
         const active = selectedCategories.size > 0;
+        const allTab = activeTypeSlug === 'all';
         document.querySelectorAll('.meeting-card').forEach(card => {
             const topicsContainer = card.querySelector('[id^="topics-"]');
-            if (!topicsContainer) return;
+            if (!topicsContainer) {
+                card.classList.toggle('meeting-card-hidden', active && allTab);
+                return;
+            }
 
             const rows = topicsContainer.querySelectorAll('tr[data-categories]');
             // Still loading — skip filtering for this card
@@ -1308,12 +1312,15 @@
                 }
             });
 
-            // Collapse cards with no matches, expand otherwise
-            if (active && rows.length > 0 && visibleCount === 0) {
-                card.classList.add('meeting-card-collapsed');
-            } else {
-                card.classList.remove('meeting-card-collapsed');
-            }
+            // Collapse cards with no matches, expand otherwise. A
+            // body's tab keeps the collapsed card as a dated marker in
+            // that body's run of meetings; the All tab mixes every body,
+            // where hundreds of markers would bury the matches, so it
+            // hides every card without a match, topic-less ones too.
+            const hide = allTab && active && visibleCount === 0;
+            const collapse = !allTab && active && rows.length > 0 && visibleCount === 0;
+            card.classList.toggle('meeting-card-collapsed', collapse);
+            card.classList.toggle('meeting-card-hidden', hide);
         });
     }
 
