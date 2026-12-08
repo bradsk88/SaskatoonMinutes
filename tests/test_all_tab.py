@@ -66,3 +66,11 @@ def test_video_frame_does_not_scroll():
     html = _read(os.path.join(ROOT, "app", "templates", "meeting.html"))
     frame = re.search(r'<iframe id="video-frame"[^>]*>', html).group(0)
     assert 'scrolling="no"' in frame
+
+
+def test_all_tab_filter_note_does_not_promise_more_on_scroll():
+    html = _read(INDEX)
+    body = html[html.index("function applyFilters()"):]
+    body = body[:body.index("function resetMeetingList")]
+    note = re.search(r"allTab\s*\?\s*(\"[^\"]*\"|'[^']*')", body).group(1)
+    assert "Scroll" not in note

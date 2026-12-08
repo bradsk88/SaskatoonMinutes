@@ -1288,6 +1288,12 @@
     function applyFilters() {
         const active = selectedCategories.size > 0;
         const allTab = activeTypeSlug === 'all';
+        // The All tab never pages, so "scroll to load more" would send a
+        // reader hunting for meetings that are not coming. It still is
+        // not the archive: each body brings only its recent meetings.
+        document.getElementById('filter-scope-note').textContent = allTab
+            ? "Filters each committee's recent meetings, not the full archive."
+            : 'Filters the meetings loaded so far. Scroll to load more.';
         document.querySelectorAll('.meeting-card').forEach(card => {
             const topicsContainer = card.querySelector('[id^="topics-"]');
             if (!topicsContainer) {
