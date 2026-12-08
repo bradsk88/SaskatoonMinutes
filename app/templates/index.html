@@ -18,6 +18,11 @@
         <button class="tab-arrow tab-arrow-left" id="tab-scroll-left"
                 type="button" aria-label="Scroll meeting types left" disabled>&lsaquo;</button>
         <div class="tabs-inner">
+            <!-- Every body's past meetings in one list, newest first. A
+                 symbol rather than a word: it sits beside fifteen labels
+                 and only needs to say "everything". -->
+            <button class="meeting-tab meeting-tab-all" data-slug="all"
+                    aria-label="All meetings" title="All meetings">&infin;</button>
             {% for tab in meeting_tabs %}
             <button class="meeting-tab{% if loop.first %} meeting-tab-active{% endif %}"
                     data-slug="{{ tab.slug }}">{{ tab.label }}</button>
@@ -114,6 +119,10 @@
 
     let activeTypeSlug = 'council';
     let apiPage = 1;
+    // Each tab's loaded meetings by slug: the preloaded lists on the
+    // static site, the first page of each on the dev server. The All tab
+    // is built from these rather than fetched.
+    let tabPages = {};
     let totalCount = 0;
     let buffer = [];
     let allFetched = false;
@@ -149,14 +158,37 @@
         return meetings[0].date;
     }
 
+    // The All tab merges every past tab: the Future tab is upcoming, not
+    // past, so it stays out. A meeting is listed once even if two tabs
+    // carry it.
+    function allTabData() {
+        const seen = new Set();
+        const meetings = [];
+        Object.keys(tabPages).forEach(slug => {
+            if (slug === 'future' || slug === 'all') return;
+            (tabPages[slug].meetings || []).forEach(m => {
+                if (seen.has(m.meeting_id)) return;
+                seen.add(m.meeting_id);
+                meetings.push(m);
+            });
+        });
+        meetings.sort((a, b) => b.date.localeCompare(a.date));
+        return { meetings, total_count: meetings.length };
+    }
+
     function sortTabsByRecency(tabDateMap) {
         const container = document.querySelector('.tabs-inner');
         const tabs = Array.from(container.querySelectorAll('.meeting-tab'));
+        // All, then Future, are pinned left-most: All spans every date,
+        // Future's are ahead of today, and recency sorting would scatter
+        // either.
+        const pinned = ['all', 'future'];
+        const pin = el => {
+            const i = pinned.indexOf(el.dataset.slug);
+            return i === -1 ? pinned.length : i;
+        };
         tabs.sort((a, b) => {
-            // The Future tab is pinned left-most: its meetings are dated
-            // in the future, and recency sorting would scatter it.
-            if (a.dataset.slug === 'future') return -1;
-            if (b.dataset.slug === 'future') return 1;
+            if (pin(a) !== pin(b)) return pin(a) - pin(b);
             const dateA = tabDateMap[a.dataset.slug] || '';
             const dateB = tabDateMap[b.dataset.slug] || '';
             return dateB.localeCompare(dateA); // descending – most recent first
@@ -1311,11 +1343,26 @@
                 resetMeetingList();
                 const container = document.getElementById('meetings-list');
 
+                // Built from what is already loaded, in either mode, so
+                // it does not page: the dev server shows each tab's
+                // first page merged.
+                if (slug === 'all') {
+                    const tabData = allTabData();
+                    if (tabData.meetings.length === 0) {
+                        container.innerHTML = '<div class="empty">No meetings found.</div>';
+                        return;
+                    }
+                    totalCount = tabData.total_count;
+                    container.innerHTML = '';
+                    renderTabMeetings(slug, tabData.meetings, container, !!document.getElementById('preloaded-meetings'));
+                    if (selectedCategories.size > 0) applyFilters();
+                    return;
+                }
+
                 // Static mode: use preloaded data for all tabs
                 const allTabsEl = document.getElementById('preloaded-all-tabs');
                 if (allTabsEl) {
-                    const allTabs = JSON.parse(allTabsEl.textContent);
-                    const tabData = allTabs[slug];
+                    const tabData = tabPages[slug];
                     if (!tabData || tabData.meetings.length === 0) {
                         container.innerHTML = '<div class="empty">No meetings found.</div>';
                         return;
@@ -1392,6 +1439,7 @@
             const allTabsEl = document.getElementById('preloaded-all-tabs');
             if (allTabsEl) {
                 const allTabs = JSON.parse(allTabsEl.textContent);
+                tabPages = allTabs;
 
                 // Sort tabs by most recent meeting date
                 const dateMap = {};
@@ -1404,9 +1452,13 @@
                 // Activate the first tab with meetings. The Future tab is
                 // pinned left-most, but when it is empty (nothing scheduled
                 // in the lookahead window) open the most recent past tab
-                // instead of a blank page.
-                const sortedTabs = Array.from(document.querySelectorAll('.meeting-tab'));
-                sortedTabs.forEach(t => t.classList.remove('meeting-tab-active'));
+                // instead of a blank page. The All tab is never the
+                // opening tab: the newest body's tab already leads with
+                // the same meetings.
+                const sortedTabs = Array.from(document.querySelectorAll('.meeting-tab'))
+                    .filter(t => t.dataset.slug !== 'all');
+                document.querySelectorAll('.meeting-tab')
+                    .forEach(t => t.classList.remove('meeting-tab-active'));
                 const firstTab = sortedTabs.find(t => (allTabs[t.dataset.slug]?.meetings || []).length > 0)
                     || sortedTabs[0];
                 const firstSlug = firstTab?.dataset.slug || 'council';
@@ -1447,7 +1499,8 @@
         container.innerHTML = skeletonCard().repeat(skeletonCount);
 
         const allTabs = document.querySelectorAll('.meeting-tab');
-        const slugs = Array.from(allTabs).map(t => t.dataset.slug);
+        const slugs = Array.from(allTabs).map(t => t.dataset.slug)
+            .filter(slug => slug !== 'all');
 
         const results = await Promise.all(
             slugs.map(slug =>
@@ -1460,7 +1513,7 @@
 
         // Build date map and mark recent tabs
         const dateMap = {};
-        const firstPageCache = {};
+        const firstPageCache = tabPages;
         results.forEach(({ slug, data, ok }) => {
             if (ok) {
                 dateMap[slug] = latestDateForMeetings(data.meetings);
@@ -1473,8 +1526,10 @@
 
         // Sort tabs and activate the first (most recent)
         sortTabsByRecency(dateMap);
-        const sortedTabs = document.querySelectorAll('.meeting-tab');
-        sortedTabs.forEach(t => t.classList.remove('meeting-tab-active'));
+        const sortedTabs = Array.from(document.querySelectorAll('.meeting-tab'))
+            .filter(t => t.dataset.slug !== 'all');
+        document.querySelectorAll('.meeting-tab')
+            .forEach(t => t.classList.remove('meeting-tab-active'));
         const firstSlug = sortedTabs[0]?.dataset.slug || 'council';
         sortedTabs[0]?.classList.add('meeting-tab-active');
         activeTypeSlug = firstSlug;

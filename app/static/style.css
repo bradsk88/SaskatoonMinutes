@@ -172,6 +172,13 @@ nav {
     color: var(--color-text);
 }
 
+/* The symbol reads small at label size; the tighter line height keeps
+   the tab the same height as its neighbours. */
+.meeting-tab-all {
+    font-size: 1.15rem;
+    line-height: 0.85;
+}
+
 .meeting-tab-active {
     color: var(--color-primary);
     border-bottom-color: var(--color-primary);
