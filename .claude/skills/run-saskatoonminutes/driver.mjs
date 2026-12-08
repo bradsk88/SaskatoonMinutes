@@ -13,6 +13,8 @@
 //   click=SELECTOR      element.click() on the first match
 //   eval=JS             print the JSON of an expression (await-able)
 //   scroll=bottom|top|SELECTOR
+//   wheel=SELECTOR      real mouse-wheel tick (down 300px) over the element's
+//                       centre, then prints the page's scrollY
 //   shot=NAME           viewport screenshot -> .scratch/preview/shots/NAME.png
 //   shot=NAME@SELECTOR  screenshot of one element (2x scale)
 //   full=NAME           whole-page screenshot
@@ -126,6 +128,14 @@ try {
         : arg === 'top' ? 'scrollTo(0, 0)'
         : `document.querySelector(${JSON.stringify(arg)}).scrollIntoView()`);
       await sleep(500);
+    } else if (cmd === 'wheel') {
+      const r = await ev(`(() => { const e = document.querySelector(${JSON.stringify(arg)});
+        if (!e) throw new Error('no element: ' + ${JSON.stringify(arg)});
+        const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+      const before = await ev('scrollY');
+      await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: r[0], y: r[1], deltaX: 0, deltaY: 300 });
+      await sleep(800);
+      console.log(`wheel over ${arg}: page scrollY ${before} -> ${await ev('scrollY')}`);
     } else if (cmd === 'shot') {
       const [name, sel] = arg.split('@');
       await shot(name, sel ? { clip: { ...(await rectOf(sel)), scale: 2 }, captureBeyondViewport: true } : {});

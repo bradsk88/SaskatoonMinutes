@@ -61,6 +61,7 @@ Steps run in order:
 | `click=SELECTOR` | clicks the first match, waits 1s |
 | `eval=JS` | prints the JSON result |
 | `scroll=bottom\|top\|SELECTOR` | scrolls |
+| `wheel=SELECTOR` | real mouse-wheel tick over the element; prints page scrollY before/after |
 | `shot=NAME` / `shot=NAME@SELECTOR` | viewport / one element (2x) |
 | `full=NAME` | whole page |
 | `wait=MS` | sleep |
@@ -101,5 +102,12 @@ before any change.
 - **No `chromium-cli`, no Python/npm Playwright, no `lsof`.** That's why the
   driver talks to Chrome directly and serves the files itself (random
   port), so there's no server to start or kill.
+- **Check visibility with `getComputedStyle(x).display`, not class names.**
+  A `display:none` rule placed before `.meeting-card { display: block }`
+  loses; the class is set but the card still shows.
+- **Filter chip slugs are `cat-<name>`**, e.g. `.filter-chip[data-slug="cat-transit"]`.
+  Clicking a chip twice turns it off; use `click=#filter-clear` to reset.
+- **The video frame loads eSCRIBE's real player** (network needed); give
+  it `wait=5000` before `wheel=#video-frame`.
 - **`pgrep -f yxe-cdp` always finds something:** it matches its own shell.
   Use `ps` on the pids to check for leftover Chrome.
