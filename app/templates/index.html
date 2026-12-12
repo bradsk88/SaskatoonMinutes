@@ -245,10 +245,18 @@
     // came about, drawn from the same set the filter uses. An org's name
     // alone -- "Discover Saskatoon" -- does not say whether it was
     // transit or the entertainment district.
+    // A topic badge where the row is short of room: the icon alone, its
+    // name kept for screen readers and the hover tooltip.
+    function topicIconBadgeHtml(slug, label) {
+        const name = escapeAttr(label);
+        return `<span class="badge topic-badge topic-badge-icon-only badge-${slug}" data-tooltip="${name}">`
+            + `<span class="topic-icon" aria-hidden="true"></span>`
+            + `<span class="topic-badge-label">${name}</span></span>`;
+    }
     const CAT_LABEL = Object.fromEntries(ALL_CATEGORIES.map(c => [c.slug, c.label]));
     function catChipHtml(slug) {
         if (!slug || !CAT_LABEL[slug]) return '';
-        return `<span class="badge topic-badge badge-${slug}">${CAT_LABEL[slug]}</span>`;
+        return topicIconBadgeHtml(slug, CAT_LABEL[slug]);
     }
 
     function outcomeClass(topic) {
@@ -1254,7 +1262,8 @@
         ALL_CATEGORIES.forEach(cat => {
             const chip = document.createElement('button');
             chip.className = `filter-chip badge topic-badge badge-${cat.slug}`;
-            chip.textContent = cat.label;
+            chip.innerHTML = `<span class="topic-icon" aria-hidden="true"></span>`
+                + `<span class="topic-badge-label">${escapeAttr(cat.label)}</span>`;
             chip.dataset.slug = cat.slug;
             chip.addEventListener('click', () => {
                 if (selectedCategories.has(cat.slug)) {

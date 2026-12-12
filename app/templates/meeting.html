@@ -80,6 +80,15 @@
     ];
     const selectedCategories = new Set();
 
+    // A topic badge where the row is short of room: the icon alone, its
+    // name kept for screen readers and the hover tooltip.
+    function topicIconBadgeHtml(slug, label) {
+        const name = escapeHtml(label);
+        return `<span class="badge topic-badge topic-badge-icon-only badge-${escapeHtml(slug)}" data-tooltip="${name}">`
+            + `<span class="topic-icon" aria-hidden="true"></span>`
+            + `<span class="topic-badge-label">${name}</span></span>`;
+    }
+
     // Only categories actually present on this meeting's items earn a chip.
     function initCategoryFilter(items) {
         const present = new Set();
@@ -96,7 +105,8 @@
         ALL_CATEGORIES.filter(c => present.has(c.slug)).forEach(cat => {
             const chip = document.createElement('button');
             chip.className = `filter-chip badge topic-badge badge-${cat.slug}`;
-            chip.textContent = cat.label;
+            chip.innerHTML = `<span class="topic-icon" aria-hidden="true"></span>`
+                + `<span class="topic-badge-label">${escapeHtml(cat.label)}</span>`;
             chip.dataset.slug = cat.slug;
             chip.addEventListener('click', () => {
                 if (selectedCategories.has(cat.slug)) {
@@ -838,7 +848,9 @@
             : '';
 
         const badgesHtml = (item.badges || [])
-            .map(b => `<span class="badge topic-badge badge-${escapeHtml(b.type)}">${escapeHtml(b.label)}</span>`)
+            .map(b => b.type && b.type.startsWith('cat-')
+                ? topicIconBadgeHtml(b.type, b.label)
+                : `<span class="badge topic-badge badge-${escapeHtml(b.type)}">${escapeHtml(b.label)}</span>`)
             .join(' ');
 
         const transcriptHtml = isConsent
