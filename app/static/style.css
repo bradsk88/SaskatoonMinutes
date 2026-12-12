@@ -2093,9 +2093,10 @@ a.topic-link:hover {
 
 /* Topic icons. One set (Lucide, ISC licence) so every icon shares a
    stroke weight and grid. Each is a mask painted in currentColor, so
-   it takes the badge's own tint in light and dark mode alike. Where
-   space is short a badge drops its words and shows the icon alone;
-   the words stay in the markup for screen readers and the tooltip. */
+   it takes the badge's own tint in light and dark mode alike. The
+   filter bar shows the icon alone, its name on hover; a chip that is
+   switched on shows its name too, so an active filter is never a
+   bare symbol. */
 .topic-icon {
     display: inline-block;
     flex: none;
@@ -2110,12 +2111,12 @@ a.topic-link:hover {
     margin-left: 0.3em;
 }
 
-.topic-badge-icon-only {
+.topic-badge-icon-only:not(.filter-chip-active) {
     padding-left: 0.35rem;
     padding-right: 0.35rem;
 }
 
-.topic-badge-icon-only .topic-badge-label {
+.topic-badge-icon-only:not(.filter-chip-active) .topic-badge-label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -2127,6 +2128,11 @@ a.topic-link:hover {
 .topic-badge-icon-only[data-tooltip]:hover::after {
     text-transform: none;
     letter-spacing: normal;
+}
+
+.filter-chip-active[data-tooltip]:hover::after,
+.filter-chip-active[data-tooltip]:hover::before {
+    display: none;
 }
 
 .badge-cat-homelessness { --topic-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8v6' /%3E%3Cpath d='m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21' /%3E%3Cpath d='M5 6s3.5 2 7 2 7-2 7-2' /%3E%3Ccircle cx='12' cy='4' r='1' fill='black' /%3E%3C/svg%3E"); } /* person-standing */

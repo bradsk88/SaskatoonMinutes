@@ -61,6 +61,7 @@ Steps run in order:
 | `click=SELECTOR` | clicks the first match, waits 1s |
 | `eval=JS` | prints the JSON result |
 | `scroll=bottom\|top\|SELECTOR` | scrolls |
+| `hover=SELECTOR` | moves the real mouse over the element (for `:hover` and tooltips) |
 | `wheel=SELECTOR` | real mouse-wheel tick over the element; prints page scrollY before/after |
 | `shot=NAME` / `shot=NAME@SELECTOR` | viewport / one element (2x) |
 | `full=NAME` | whole page |

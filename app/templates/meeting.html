@@ -80,11 +80,10 @@
     ];
     const selectedCategories = new Set();
 
-    // A topic badge where the row is short of room: the icon alone, its
-    // name kept for screen readers and the hover tooltip.
+    // A topic badge: its icon, then its name.
     function topicIconBadgeHtml(slug, label) {
         const name = escapeHtml(label);
-        return `<span class="badge topic-badge topic-badge-icon-only badge-${escapeHtml(slug)}" data-tooltip="${name}">`
+        return `<span class="badge topic-badge badge-${escapeHtml(slug)}">`
             + `<span class="topic-icon" aria-hidden="true"></span>`
             + `<span class="topic-badge-label">${name}</span></span>`;
     }
@@ -104,7 +103,9 @@
 
         ALL_CATEGORIES.filter(c => present.has(c.slug)).forEach(cat => {
             const chip = document.createElement('button');
-            chip.className = `filter-chip badge topic-badge badge-${cat.slug}`;
+            chip.className = `filter-chip badge topic-badge topic-badge-icon-only badge-${cat.slug}`;
+            chip.dataset.tooltip = cat.label;
+            chip.setAttribute('aria-label', cat.label);
             chip.innerHTML = `<span class="topic-icon" aria-hidden="true"></span>`
                 + `<span class="topic-badge-label">${escapeHtml(cat.label)}</span>`;
             chip.dataset.slug = cat.slug;

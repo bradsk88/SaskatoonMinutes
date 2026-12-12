@@ -15,6 +15,8 @@
 //   scroll=bottom|top|SELECTOR
 //   wheel=SELECTOR      real mouse-wheel tick (down 300px) over the element's
 //                       centre, then prints the page's scrollY
+//   hover=SELECTOR      move the real mouse to the element's centre (:hover,
+//                       tooltips)
 //   shot=NAME           viewport screenshot -> .scratch/preview/shots/NAME.png
 //   shot=NAME@SELECTOR  screenshot of one element (2x scale)
 //   full=NAME           whole-page screenshot
@@ -136,6 +138,13 @@ try {
       await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: r[0], y: r[1], deltaX: 0, deltaY: 300 });
       await sleep(800);
       console.log(`wheel over ${arg}: page scrollY ${before} -> ${await ev('scrollY')}`);
+    } else if (cmd === 'hover') {
+      const r = await ev(`(() => { const e = document.querySelector(${JSON.stringify(arg)});
+        if (!e) throw new Error('no element: ' + ${JSON.stringify(arg)});
+        e.scrollIntoView({ block: 'center' });
+        const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+      await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: r[0], y: r[1] });
+      await sleep(300);
     } else if (cmd === 'shot') {
       const [name, sel] = arg.split('@');
       await shot(name, sel ? { clip: { ...(await rectOf(sel)), scale: 2 }, captureBeyondViewport: true } : {});
