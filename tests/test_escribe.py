@@ -19,11 +19,31 @@ from app.models import AgendaItem, Meeting  # noqa: F401
 
 
 class TestParseEscribemeetingsDate:
-    def test_valid_date(self):
-        assert _parse_escribemeetings_date("/Date(1719457800000)/") == "2024-06-27"
+    # Real Start values from eSCRIBE, with their FormattedStart. The
+    # answer must not depend on the machine's time zone.
+    def test_winter_morning(self):
+        # "Wednesday, 18 November 2026 @ 9:30 AM"
+        assert _parse_escribemeetings_date("/Date(1795012200000)/") == "2026-11-18"
 
-    def test_epoch(self):
-        assert _parse_escribemeetings_date("/Date(0)/") == "1970-01-01"
+    def test_summer_morning(self):
+        # "Wednesday, 24 June 2026 @ 9:30 AM"
+        assert _parse_escribemeetings_date("/Date(1782307800000)/") == "2026-06-24"
+
+    def test_late_evening_keeps_its_day(self):
+        # 11:30 PM on 24 June 2026 as eSCRIBE would store it: 03:30 UTC
+        # on the 25th.
+        assert _parse_escribemeetings_date("/Date(1782358200000)/") == "2026-06-24"
+
+    @pytest.mark.parametrize("tz", ["UTC", "America/Regina", "Asia/Tokyo"])
+    def test_same_date_in_any_machine_zone(self, tz, monkeypatch):
+        import time
+        monkeypatch.setenv("TZ", tz)
+        time.tzset()
+        try:
+            assert _parse_escribemeetings_date("/Date(1795012200000)/") == "2026-11-18"
+        finally:
+            monkeypatch.undo()
+            time.tzset()
 
     def test_non_matching(self):
         assert _parse_escribemeetings_date("not-a-date") == "not-a-date"

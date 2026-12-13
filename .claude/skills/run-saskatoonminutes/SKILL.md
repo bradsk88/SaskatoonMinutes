@@ -82,8 +82,7 @@ access and keys; not used or verified here.
 PYTHONPATH=venv/lib/python3.13/site-packages python3 -m pytest tests/ -q
 ```
 
-Two `tests/test_escribe.py` date tests fail on `main` as of 2026-12-08,
-before any change.
+All pass in any machine time zone (the eSCRIBE date fix, 2026-12-12).
 
 ## Gotchas
 

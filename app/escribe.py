@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Protocol, Sequence
 
@@ -167,12 +168,21 @@ class FixtureEscribeTransport:
 # Pure parsers
 # ---------------------------------------------------------------------------
 
+# eSCRIBE stores a meeting's Saskatoon wall-clock start as if it were
+# Toronto time: a 9:30 AM meeting is 14:30 UTC in November and 13:30 UTC
+# in July (checked against FormattedStart, 2026-12-12). Read in Toronto
+# time the date is the one on the agenda. Read in the machine's own zone
+# it was a day early in Saskatchewan, and in UTC (CI) a meeting from
+# about 7 PM on took the next day's date.
+_ESCRIBE_CLOCK = ZoneInfo("America/Toronto")
+
+
 def _parse_escribemeetings_date(date_str: str) -> str:
     """Parse eSCRIBE date format like '/Date(1719457800000)/' to ISO date."""
     match = re.search(r"/Date\((\d+)\)/", date_str)
     if match:
         timestamp_ms = int(match.group(1))
-        dt = datetime.fromtimestamp(timestamp_ms / 1000)
+        dt = datetime.fromtimestamp(timestamp_ms / 1000, _ESCRIBE_CLOCK)
         return dt.strftime("%Y-%m-%d")
     return date_str
 
