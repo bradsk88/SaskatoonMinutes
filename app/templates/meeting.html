@@ -3,10 +3,10 @@
 {% block title %}Meeting Details - YXEMinutes{% endblock %}
 
 {% block content %}
-<button id="back-to-top" class="back-to-top" aria-label="Back to top">&uarr; Top</button>
+<button id="back-to-top" class="back-to-top" aria-label="Back to top"><span class="ui-icon ui-icon-arrow-up" aria-hidden="true"></span> Top</button>
 
 <section class="meeting-detail">
-    <a href="/" class="back-link">&larr; Back to all meetings</a>
+    <a href="/" class="back-link"><span class="ui-icon ui-icon-arrow-left" aria-hidden="true"></span> Back to all meetings</a>
 
     <div id="video-section" class="video-section" style="display: none;">
         <div class="video-container">
@@ -60,8 +60,7 @@
     // sat on the baseline and off to one side, so it never looked
     // centred. The triangle is nudged right of its box so it looks
     // centred, since its visual weight sits on its flat left side.
-    const PLAY_ICON = '<svg class="play-icon" viewBox="0 0 10 10" aria-hidden="true">'
-        + '<path d="M2 1L9 5L2 9Z"/></svg>';
+    const PLAY_ICON = '<span class="ui-icon ui-icon-play play-icon" aria-hidden="true"></span>';
 
     // Same category set as the index filter (must match _TOPIC_CATEGORIES keys).
     const ALL_CATEGORIES = [
@@ -288,7 +287,7 @@
         const time = readableTime(data.start_time);
         const escribeLink = `
             <a href="https://pub-saskatoon.escribemeetings.com/Meeting.aspx?Id=${encodeURIComponent(meetingId)}&Agenda=Agenda&lang=English"
-               target="_blank" rel="noopener">View on eSCRIBE &rarr;</a>`;
+               target="_blank" rel="noopener">View on eSCRIBE <span class="ui-icon ui-icon-arrow-right" aria-hidden="true"></span></a>`;
         const when = [date, time].filter(Boolean).join(' &middot; ');
         // The header counts what the page draws, split by the weight it
         // draws them at. One number could not do this honestly: it said
@@ -740,7 +739,7 @@
         const duration = item.time_end_ms - item.time_start_ms;
         el.innerHTML = `
             <div class="item-header recess-header">
-                <span class="recess-icon">&#9208;</span>
+                <span class="recess-icon"><span class="ui-icon ui-icon-pause" aria-hidden="true"></span></span>
                 <span class="item-title recess-title">Recess</span>
                 <span class="recess-duration">${formatDuration(duration)}</span>
                 <button class="timestamp-link" onclick="seekVideo(${item.time_start_ms})"
@@ -1146,7 +1145,7 @@
             container.style.transform = 'scale(' + scale + ')';
             tab.style.top = 'calc(1rem + ' + Math.max(0, Math.round(h / 2) - 20) + 'px)';
             tab.style.right = 'calc(1rem + ' + w + 'px)';
-            tab.textContent = sizeIdx === 1 ? '\u00BB' : '\u00AB';
+            tab.innerHTML = `<span class="ui-icon ui-icon-${sizeIdx === 1 ? 'chevrons-right' : 'chevrons-left'}" aria-hidden="true"></span>`;
             tab.title = sizeIdx === 1 ? 'Smaller video' : 'Larger video';
         }
 

@@ -671,7 +671,7 @@
             : '';
         return `<div class="meeting-card-actions">
             <span class="topics-more">${label}</span>
-            <a href="${escapeAttr(openHref)}" class="btn btn-sm btn-open">Open <span aria-hidden="true">&rarr;</span></a>
+            <a href="${escapeAttr(openHref)}" class="btn btn-sm btn-open">Open <span class="ui-icon ui-icon-arrow-right" aria-hidden="true"></span></a>
         </div>`;
     }
 
@@ -1133,12 +1133,7 @@
         feedBox.className = 'date-square date-square-feed';
         feedBox.title = 'Follow upcoming meetings by RSS';
         feedBox.setAttribute('aria-label', 'Follow upcoming meetings by RSS');
-        feedBox.innerHTML =
-            '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">'
-            + '<circle cx="6.18" cy="17.82" r="2.18"/>'
-            + '<path d="M4 10.1v2.9a7 7 0 0 1 7 7h2.9A9.9 9.9 0 0 0 4 10.1z"/>'
-            + '<path d="M4 4v2.9a13.1 13.1 0 0 1 13.1 13.1H20A16 16 0 0 0 4 4z"/>'
-            + '</svg>';
+        feedBox.innerHTML = '<span class="ui-icon ui-icon-rss" aria-hidden="true"></span>';
         picker.appendChild(feedBox);
         container.appendChild(picker);
         container.appendChild(grid);
