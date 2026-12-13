@@ -5,8 +5,8 @@ it; the ADRs hold the full reasoning.
 
 1. **One icon set.** Every icon is Lucide (ISC), drawn as a CSS mask in
    its badge's own colour (`style.css`, the "Topic icons" block). No
-   emoji, no second set. To swap one, edit `.scratch/icons/make_css.py`
-   or copy the SVG from `unpkg.com/lucide-static`.
+   emoji, no second set. To add or swap one, edit the map in
+   `scripts/make_icon_css.py` and paste what it prints.
 
 2. **Icons to scan, words to explain.** An icon goes without its name
    only where room is short and the name is one hover or tap away (the
