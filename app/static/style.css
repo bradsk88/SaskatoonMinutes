@@ -2699,6 +2699,22 @@ footer a:hover {
         background: #1a2f22;
         color: #86efac;
     }
+
+    /* A speaker's stance pill, in the outcome badges' dark tones: the
+       light-mode pastels glared at full brightness on a dark card. */
+    .stance-support {
+        background: #1a2e24;
+        color: #8bbfa6;
+    }
+
+    .stance-concern {
+        background: #2a2118;
+        color: #c4a96e;
+    }
+
+    .topics-empty {
+        color: var(--color-text-muted);
+    }
 }
 
 /* === Responsive === */
