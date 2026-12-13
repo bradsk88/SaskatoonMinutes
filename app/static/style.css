@@ -2878,19 +2878,26 @@ footer a:hover {
         flex: 1 0 calc(100% - 3rem - 0.75rem);
     }
 
-    /* Full-width sticky video at top on mobile, below title bar */
+    /* Sticky video on mobile, below the title bar. Small: the
+       full-width player scaled to half, in the corner (JS sets the
+       size, as on desktop; eSCRIBE's player doesn't fit laid out that
+       narrow). Large: full width, laid out natively. */
     .video-section.sticky {
         top: 72px;
         bottom: auto;
-        left: 0.5rem;
+        left: auto;
         right: 0.5rem;
-        width: auto !important;
-        overflow: visible;
         border-radius: var(--radius);
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
 
-    .video-section.sticky .video-container {
+    .video-section.sticky.video-large {
+        left: 0.5rem;
+        width: auto !important;
+        overflow: visible;
+    }
+
+    .video-section.sticky.video-large .video-container {
         transform: none !important;
         width: 100% !important;
         height: auto !important;

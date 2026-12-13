@@ -1131,12 +1131,18 @@
         tab.style.display = 'none';
         document.body.appendChild(tab);
 
+        // On a phone the player starts at half the screen's width, in the
+        // corner, so it doesn't hide a third of the page; the tab makes it
+        // full width. (Before, it was always full width; a tiny 200px
+        // corner player was tried first and was too small to watch.)
         function miniWidth() {
-            return isMobile ? containerWidth : (sizeIdx === 1 ? 560 : 320);
+            if (isMobile) return sizeIdx === 1 ? containerWidth : Math.round(containerWidth / 2);
+            return sizeIdx === 1 ? 560 : 320;
         }
 
         function applyStickySize() {
             const w = miniWidth();
+            videoSection.classList.toggle('video-large', sizeIdx === 1);
             const scale = w / containerWidth;
             const h = Math.round(containerHeight * scale);
             videoSection.style.width = w + 'px';
@@ -1145,8 +1151,15 @@
             container.style.height = containerHeight + 'px';
             container.style.paddingBottom = '0';
             container.style.transform = 'scale(' + scale + ')';
-            tab.style.top = 'calc(1rem + ' + Math.max(0, Math.round(h / 2) - 20) + 'px)';
-            tab.style.right = 'calc(1rem + ' + w + 'px)';
+            if (isMobile) {
+                // The phone CSS places the player, so read where it landed.
+                const r = videoSection.getBoundingClientRect();
+                tab.style.top = Math.round(r.top + r.height / 2 - 20) + 'px';
+                tab.style.right = Math.min(window.innerWidth - 22, Math.round(window.innerWidth - r.left)) + 'px';
+            } else {
+                tab.style.top = 'calc(1rem + ' + Math.max(0, Math.round(h / 2) - 20) + 'px)';
+                tab.style.right = 'calc(1rem + ' + w + 'px)';
+            }
             tab.innerHTML = `<span class="ui-icon ui-icon-${sizeIdx === 1 ? 'chevrons-right' : 'chevrons-left'}" aria-hidden="true"></span>`;
             tab.title = sizeIdx === 1 ? 'Smaller video' : 'Larger video';
         }
@@ -1181,9 +1194,11 @@
                 if (isSticky) return;
                 isSticky = true;
                 spacer.style.display = 'block';
+                // Class first: on a phone, applyStickySize reads where
+                // the sticky CSS puts the player.
+                videoSection.classList.add('sticky');
                 applyStickySize();
                 tab.style.display = 'block';
-                videoSection.classList.add('sticky');
             } else if (entry.isIntersecting) {
                 if (!isSticky) return;
                 isSticky = false;
