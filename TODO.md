@@ -272,7 +272,11 @@ Eleven ADRs, all reversible, nothing committed. See `docs/adr/0006`–`0016`.
   wraps to two lines. `0007` kept the h1 deliberately. Trimming the
   padding is worth ~20px and no information; say the word.
 
-## 11. Advertise what the collapsed filter holds
+## 11. Advertise what the collapsed filter holds — moot
+
+Dropped 2026-12-12: the chips are icons and show on a phone with no
+button (`0030`).
+
 
 The mobile filter button reads "Filter by topic", which says a filter
 exists and nothing about what it filters by. Cycle a real category

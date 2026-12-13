@@ -1,3 +1,5 @@
+*Superseded by ADR 0030: as icons the chips fit in two rows, so a phone shows them without the button.*
+
 # The category filter collapses behind a button on a phone, because open it costs the whole first screen
 
 At 390×844 the fourteen chips stack about 300px tall. Measured on the built site, the first screen was header, h1, subtitle, tab row and filter bar — the first meeting's title appeared at the very bottom edge and not one agenda item was visible. The index exists to get a reader into the right meeting; a screen with no meeting on it fails that outright, on the device named as primary.

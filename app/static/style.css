@@ -376,25 +376,6 @@ nav {
     margin: 0.35rem 0 0;
 }
 
-/* Replaces the chip rows below 640px; hidden above it, where the bar
-   costs one or two rows and collapsing it would only add a tap. */
-.filter-toggle {
-    display: none;
-    background: none;
-    border: 1px solid var(--color-border);
-    border-radius: 9999px;
-    padding: 0.3rem 0.75rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--color-text-muted);
-    cursor: pointer;
-}
-
-.filter-toggle-active {
-    color: var(--color-primary);
-    border-color: var(--color-primary);
-}
-
 .filter-chip {
     cursor: pointer;
     border: 1.5px solid transparent;
@@ -2756,31 +2737,14 @@ footer a:hover {
         white-space: nowrap;
     }
 
-    /* Collapsed by default; the toggle opens it. */
-    .filter-toggle {
-        display: inline-block;
-    }
-
-    .filter-label,
-    .category-filter-bar .filter-chips,
-    .category-filter-bar .filter-clear {
-        display: none;
-    }
-
-    /* Open, the chips take the full width under the button rather than
-       sharing its row and wrapping one chip per line. */
-    .category-filter-bar.filter-bar-open .filter-bar-inner {
-        flex-wrap: wrap;
-    }
-
-    .category-filter-bar.filter-bar-open .filter-chips {
-        display: flex;
-        flex-basis: 100%;
-        margin-top: 0.5rem;
-    }
-
-    .category-filter-bar.filter-bar-open .filter-clear {
-        display: inline-block;
+    /* As icons the fourteen chips fit in two rows, so they show
+       outright (ADR 0030). The chips share the label's row and wrap
+       inside it, rather than dropping under a lone "Filter:". Their
+       basis leaves no room beside them, so Clear wraps underneath
+       instead of taking a column from the chips. */
+    .category-filter-bar .filter-chips {
+        flex: 1 1 calc(100% - 4.5rem);
+        min-width: 0;
     }
 
     .agenda-controls {

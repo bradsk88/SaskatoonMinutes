@@ -35,12 +35,6 @@
 
 <section class="category-filter-bar" id="category-filter-bar">
     <div class="filter-bar-inner">
-        <!-- On a phone the fourteen chips stack about 300px tall and push
-             every meeting off the first screen. The button replaces them
-             below 640px and says how many filters are on, so a collapsed
-             bar can never hide an active filter. -->
-        <button class="filter-toggle" id="filter-toggle"
-                aria-expanded="false" aria-controls="filter-chips">Filter by topic</button>
         <span class="filter-label">Filter:</span>
         <div class="filter-chips" id="filter-chips"></div>
         <button class="filter-clear" id="filter-clear" style="display:none;">Clear</button>
@@ -1236,27 +1230,9 @@
         observer.observe(sentinel);
     }
 
-    // The collapsed button has to carry the state the chips would have
-    // shown, or a reader who scrolls away from an active filter sees a
-    // short list with no visible reason for it.
-    function updateFilterToggleLabel() {
-        const toggle = document.getElementById('filter-toggle');
-        if (!toggle) return;
-        const n = selectedCategories.size;
-        toggle.textContent = n > 0 ? `Filter by topic (${n})` : 'Filter by topic';
-        toggle.classList.toggle('filter-toggle-active', n > 0);
-    }
-
     function initFilterBar() {
         const chipsContainer = document.getElementById('filter-chips');
         const clearBtn = document.getElementById('filter-clear');
-        const bar = document.getElementById('category-filter-bar');
-        const toggle = document.getElementById('filter-toggle');
-
-        toggle.addEventListener('click', () => {
-            const open = bar.classList.toggle('filter-bar-open');
-            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
 
         ALL_CATEGORIES.forEach(cat => {
             const chip = document.createElement('button');
@@ -1278,7 +1254,6 @@
                 clearBtn.style.display = active ? '' : 'none';
                 document.getElementById('filter-scope-note').style.display =
                     active ? '' : 'none';
-                updateFilterToggleLabel();
                 applyFilters();
             });
             chipsContainer.appendChild(chip);
@@ -1290,7 +1265,6 @@
                 c.classList.remove('filter-chip-active'));
             clearBtn.style.display = 'none';
             document.getElementById('filter-scope-note').style.display = 'none';
-            updateFilterToggleLabel();
             applyFilters();
         });
     }
