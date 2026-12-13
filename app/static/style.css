@@ -352,14 +352,17 @@ nav {
     gap: 0.5rem;
 }
 
+/* The label, the icons and the switched-on chips each take a full
+   row: a label beside the icons cost them a column on a phone. */
 .filter-label {
+    flex-basis: 100%;
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--color-text-muted);
-    flex-shrink: 0;
 }
 
 .filter-chips {
+    flex-basis: 100%;
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
@@ -402,9 +405,17 @@ nav {
     outline-offset: 2px;
 }
 
+/* Switched-on chips, named, on a row under the icons; Clear ends it. */
+.filter-active {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
 .filter-clear {
     flex-shrink: 0;
-    align-self: center;
     background: none;
     border: 1px solid var(--color-border);
     border-radius: 9999px;
@@ -2736,14 +2747,6 @@ footer a:hover {
         overflow: hidden;
         clip-path: inset(50%);
         white-space: nowrap;
-    }
-
-    /* As icons the fourteen chips fit in two rows, so they show
-       outright (ADR 0030). The chips share the label's row and wrap
-       inside it, rather than dropping under a lone "Filter:". */
-    .category-filter-bar .filter-chips {
-        flex: 1 1 calc(100% - 4.5rem);
-        min-width: 0;
     }
 
     .agenda-controls {

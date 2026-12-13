@@ -37,7 +37,9 @@
     <div class="filter-bar-inner">
         <span class="filter-label">Filter:</span>
         <div class="filter-chips" id="filter-chips"></div>
-        <button class="filter-clear" id="filter-clear" style="display:none;">Clear</button>
+        <div class="filter-active" id="filter-active" style="display:none;">
+            <button class="filter-clear" id="filter-clear">Clear</button>
+        </div>
         <!-- The filter hides rows in the meetings already loaded below;
              it does not search the archive. Saying so beats a filter that
              quietly reports "nothing found" for a term with real hits. -->
@@ -1230,9 +1232,29 @@
         observer.observe(sentinel);
     }
 
+    // A switched-on chip leaves the icon row for a row of its own, where
+    // it shows its name; switched off, it goes back to its place among
+    // the icons. Moving the button keeps its click handler and focus.
+    function placeFilterChips(chips) {
+        const iconRow = document.getElementById('filter-chips');
+        const activeRow = document.getElementById('filter-active');
+        const clearBtn = document.getElementById('filter-clear');
+        chips.forEach(c => {
+            const on = selectedCategories.has(c.dataset.slug);
+            c.classList.toggle('filter-chip-active', on);
+            if (!on) iconRow.appendChild(c);
+        });
+        selectedCategories.forEach(slug => {
+            const c = chips.find(x => x.dataset.slug === slug);
+            if (c) activeRow.insertBefore(c, clearBtn);
+        });
+        activeRow.style.display = selectedCategories.size > 0 ? '' : 'none';
+    }
+
     function initFilterBar() {
         const chipsContainer = document.getElementById('filter-chips');
         const clearBtn = document.getElementById('filter-clear');
+        const chips = [];
 
         ALL_CATEGORIES.forEach(cat => {
             const chip = document.createElement('button');
@@ -1243,30 +1265,21 @@
                 + `<span class="topic-badge-label">${escapeAttr(cat.label)}</span>`;
             chip.dataset.slug = cat.slug;
             chip.addEventListener('click', () => {
-                if (selectedCategories.has(cat.slug)) {
-                    selectedCategories.delete(cat.slug);
-                    chip.classList.remove('filter-chip-active');
-                } else {
-                    selectedCategories.add(cat.slug);
-                    chip.classList.add('filter-chip-active');
-                }
-                const active = selectedCategories.size > 0;
-                clearBtn.style.display = active ? '' : 'none';
+                if (selectedCategories.has(cat.slug)) selectedCategories.delete(cat.slug);
+                else selectedCategories.add(cat.slug);
+                placeFilterChips(chips);
                 document.getElementById('filter-scope-note').style.display =
-                    active ? '' : 'none';
+                    selectedCategories.size > 0 ? '' : 'none';
+                chip.focus();
                 applyFilters();
             });
+            chips.push(chip);
             chipsContainer.appendChild(chip);
         });
-        // Clear wraps with the chips, after the last one, instead of
-        // taking a row or column of its own.
-        chipsContainer.appendChild(clearBtn);
 
         clearBtn.addEventListener('click', () => {
             selectedCategories.clear();
-            chipsContainer.querySelectorAll('.filter-chip-active').forEach(c =>
-                c.classList.remove('filter-chip-active'));
-            clearBtn.style.display = 'none';
+            placeFilterChips(chips);
             document.getElementById('filter-scope-note').style.display = 'none';
             applyFilters();
         });
