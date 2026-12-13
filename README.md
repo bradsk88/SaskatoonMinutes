@@ -1,5 +1,7 @@
 # Saskatoon Council Meeting Summarizer
 
+[![Tests](https://github.com/bradsk88/SaskatoonMinutes/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bradsk88/SaskatoonMinutes/actions/workflows/tests.yml)
+
 A web app that ingests Saskatoon City Council meeting data from the
 [eSCRIBE portal](https://pub-saskatoon.escribemeetings.com/), provides
 plain-language summaries of agenda items, and links directly to video

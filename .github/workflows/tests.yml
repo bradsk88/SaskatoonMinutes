@@ -1,0 +1,36 @@
+name: Tests
+
+# Shows a pass/fail mark on every commit to main, and the README badge.
+# Deliberately not a gate: deploy.yml runs on its own and does not wait
+# for this.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install Python dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install "google-genai<3"
+
+      - name: Unit tests
+        run: python -m pytest tests/ -q
