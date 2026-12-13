@@ -2064,9 +2064,10 @@ a.topic-link:hover {
     color: #475569;
 }
 
+/* Police navy, the colour of the Police board's own date tile. */
 .badge-cat-public-safety {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #d4def5;
+    color: #1b2a4a;
 }
 
 .badge-cat-recreation {
@@ -2567,8 +2568,8 @@ footer a:hover {
     }
 
     .badge-cat-public-safety {
-        background: #2a1a1a;
-        color: #c9908f;
+        background: #1b2a4a;
+        color: #a9bcdc;
     }
 
     .badge-cat-recreation {
