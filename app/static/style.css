@@ -369,14 +369,12 @@ nav {
 }
 
 /* States the filter's real range: the meetings loaded so far, not the
-   archive. Shown only while a filter is on. */
-/* Its own line under the chips: beside Clear it took the room the
-   chips needed and pushed them onto a second row. */
+   archive. Shown only while a filter is on, after the last card. */
 .filter-scope-note {
-    flex-basis: 100%;
-    font-size: 0.75rem;
+    text-align: center;
+    font-size: 0.85rem;
     color: var(--color-text-muted);
-    margin: 0.35rem 0 0;
+    margin: 1.5rem 0 0;
 }
 
 .filter-chip {
@@ -2138,6 +2136,12 @@ a.topic-link:hover {
     .filter-chip .topic-icon {
         width: 24px;
         height: 24px;
+    }
+
+    /* Room enough on desktop for the label to sit beside the icons. */
+    .filter-label,
+    .filter-chips {
+        flex-basis: auto;
     }
 
     .filter-chip.topic-badge-icon-only {

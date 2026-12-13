@@ -9,6 +9,7 @@
 // PAGE is a path under .scratch/preview, e.g. index.html or
 // meeting/<id>.html. Steps run in order:
 //   size=WxH            viewport (default 1280x900; under 600 wide = phone)
+//   scheme=dark|light   colour scheme for the whole run
 //   wait=MS             sleep
 //   click=SELECTOR      element.click() on the first match
 //   eval=JS             print the JSON of an expression (await-able)
@@ -112,13 +113,17 @@ try {
   // size= before the first navigation, so the page lays out once.
   for (const s of steps.filter(s => s.startsWith('size='))) [w, h] = s.slice(5).split('x').map(Number);
   await viewport();
+  // scheme=dark|light, like size=, applies to the whole run.
+  const scheme = steps.find(s => s.startsWith('scheme='));
+  if (scheme) await send('Emulation.setEmulatedMedia',
+    { features: [{ name: 'prefers-color-scheme', value: scheme.slice(7) }] });
   await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
   await send('Page.navigate', { url: `http://127.0.0.1:${port}/${page}` });
   await sleep(2500); // the index renders hundreds of cards after load
   for (const step of steps) {
     const i = step.indexOf('=');
     const [cmd, arg] = [step.slice(0, i), step.slice(i + 1)];
-    if (cmd === 'size') continue;
+    if (cmd === 'size' || cmd === 'scheme') continue;
     else if (cmd === 'wait') await sleep(Number(arg));
     else if (cmd === 'click') {
       await ev(`(() => { const e = document.querySelector(${JSON.stringify(arg)});

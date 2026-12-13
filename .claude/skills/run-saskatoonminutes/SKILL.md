@@ -53,11 +53,12 @@ node .claude/skills/run-saskatoonminutes/driver.mjs \
   meeting/<id>.html size=390x844 'shot=meeting-phone' 'eval=document.title'
 ```
 
-Steps run in order:
+Steps run in order (`size=` and `scheme=` apply to the whole run, wherever they appear; use separate runs for desktop and phone):
 
 | Step | Does |
 |---|---|
 | `size=WxH` | viewport (default 1280x900; under 600 wide = phone) |
+| `scheme=dark` | dark mode (`prefers-color-scheme`) |
 | `click=SELECTOR` | clicks the first match, waits 1s |
 | `eval=JS` | prints the JSON result |
 | `scroll=bottom\|top\|SELECTOR` | scrolls |

@@ -40,17 +40,18 @@
         <div class="filter-active" id="filter-active" style="display:none;">
             <button class="badge topic-badge filter-clear" id="filter-clear">Clear</button>
         </div>
-        <!-- The filter hides rows in the meetings already loaded below;
-             it does not search the archive. Saying so beats a filter that
-             quietly reports "nothing found" for a term with real hits. -->
-        <p class="filter-scope-note" id="filter-scope-note" style="display:none;">
-            Filters the meetings loaded so far. Scroll to load more.
-        </p>
     </div>
 </section>
 
 <section class="meetings-section">
     <div id="meetings-list" class="meetings-grid"></div>
+    <!-- The filter hides rows in the meetings already loaded; it does not
+         search the archive. Saying so beats a filter that quietly reports
+         "nothing found" for a term with real hits. It sits after the last
+         card, where a reader asking "is that all?" ends up. -->
+    <p class="filter-scope-note" id="filter-scope-note" style="display:none;">
+        Filters the meetings loaded so far. Scroll to load more.
+    </p>
     <div id="scroll-sentinel" class="scroll-sentinel"></div>
     <div id="end-message" class="end-message" style="display: none;">
         All meetings loaded.
