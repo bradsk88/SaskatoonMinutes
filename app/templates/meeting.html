@@ -988,21 +988,23 @@
         const byId = Object.fromEntries(allItems.map(i => [i.item_id, i]));
         container.innerHTML = '';
 
-        // What "Not discussed" means, said once in text. It used to live
-        // only in the badge's hover tooltip, which a touch screen cannot
-        // open — and repeating the sentence on all twenty items in a
-        // consent block would drown the block it explains.
-        if (items.some(i => i.timestamp_inherited === true && !i.is_recess)) {
-            const legend = document.createElement('p');
-            legend.className = 'agenda-legend';
-            legend.textContent =
-                'Items marked "Not discussed" were approved as a group, '
-                + 'in one motion, without individual debate.';
-            container.appendChild(legend);
-        }
+        // What "Not discussed" means, said once in text, directly above
+        // the first item that wears the badge. The hover tooltip alone
+        // can't be opened on a touch screen; a note at the top of the
+        // agenda sat far from the badges; and repeating the sentence on
+        // all twenty items in a consent block would drown the block.
+        const firstConsent = items.find(i => i.timestamp_inherited === true && !i.is_recess);
 
         const STAGGER = 60;
         items.forEach((item, idx) => {
+            if (item === firstConsent) {
+                const legend = document.createElement('p');
+                legend.className = 'agenda-legend';
+                legend.textContent =
+                    'Items marked "Not discussed" were approved as a group, '
+                    + 'in one motion, without individual debate.';
+                container.appendChild(legend);
+            }
             const el = buildItemEl(item, outOfOrder, idx, byId);
             if (animate) {
                 el.style.opacity = '0';

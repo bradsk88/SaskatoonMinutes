@@ -770,12 +770,13 @@ main {
     background: #ddd6fe;
 }
 
-/* Explains the "Not discussed" badge in text, once per agenda. */
+/* Explains the "Not discussed" badge in text, once per agenda, just
+   above the first item that carries it. */
 .agenda-legend {
     color: var(--color-text-muted);
     font-size: 0.85rem;
     line-height: 1.5;
-    margin: 0 0 1rem;
+    margin: 0.5rem 0 0;
 }
 
 /* When the meeting sat. Sits directly under the body's name, because
