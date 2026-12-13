@@ -414,15 +414,13 @@ nav {
     gap: 0.35rem;
 }
 
+/* Shaped like the selected chips it sits beside (it is a badge too),
+   in grey: it acts on them rather than being one of them. */
 .filter-clear {
     flex-shrink: 0;
     background: none;
-    border: 1px solid var(--color-border);
-    border-radius: 9999px;
-    padding: 0.1rem 0.5rem;
-    font-size: 0.7rem;
+    border: 1.5px solid currentColor;
     color: var(--color-text-muted);
-    cursor: pointer;
 }
 
 .filter-clear:hover {
@@ -2091,9 +2089,9 @@ a.topic-link:hover {
 /* Topic icons. One set (Lucide, ISC licence) so every icon shares a
    stroke weight and grid. Each is a mask painted in currentColor, so
    it takes the badge's own tint in light and dark mode alike. The
-   filter bar shows the icon alone, its name on hover; a chip that is
-   switched on shows its name too, so an active filter is never a
-   bare symbol. */
+   filter bar's icon row shows the icon alone, its name on hover; a
+   switched-on filter is also named in the row beneath, so an active
+   filter is never a bare symbol. */
 .topic-icon {
     display: inline-block;
     flex: none;
@@ -2108,12 +2106,12 @@ a.topic-link:hover {
     margin-left: 0.3em;
 }
 
-.topic-badge-icon-only:not(.filter-chip-active) {
+.topic-badge-icon-only {
     padding-left: 0.35rem;
     padding-right: 0.35rem;
 }
 
-.topic-badge-icon-only:not(.filter-chip-active) .topic-badge-label {
+.topic-badge-icon-only .topic-badge-label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -2127,17 +2125,13 @@ a.topic-link:hover {
     letter-spacing: normal;
 }
 
-.filter-chip-active[data-tooltip]:hover::after,
-.filter-chip-active[data-tooltip]:hover::before {
-    display: none;
-}
-
 /* With the names gone the desktop filter bar has room to spare, so
    its icons sit at Lucide's own 24px grid, where the 2px strokes land
    on whole pixels. A phone keeps the small size: the larger chips
    would wrap the bar onto a third row. */
 @media (min-width: 641px) {
-    .filter-chip.topic-badge {
+    .filter-chip.topic-badge,
+    .filter-clear.topic-badge {
         height: 2.1rem;
     }
 
@@ -2146,7 +2140,7 @@ a.topic-link:hover {
         height: 24px;
     }
 
-    .filter-chip.topic-badge-icon-only:not(.filter-chip-active) {
+    .filter-chip.topic-badge-icon-only {
         padding-left: 0.4rem;
         padding-right: 0.4rem;
     }
@@ -2747,6 +2741,23 @@ footer a:hover {
         overflow: hidden;
         clip-path: inset(50%);
         white-space: nowrap;
+    }
+
+    /* Seven to a row, so the fourteen icons make two even rows. Each
+       cell grows to fill the width, up to 3rem, and the icon with it. */
+    .category-filter-bar .filter-chips {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 3rem));
+    }
+
+    .filter-chips .filter-chip {
+        justify-content: center;
+        height: 2.1rem;
+    }
+
+    .filter-chips .topic-icon {
+        width: 20px;
+        height: 20px;
     }
 
     .agenda-controls {
