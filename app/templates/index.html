@@ -1258,6 +1258,9 @@
             });
             chipsContainer.appendChild(chip);
         });
+        // Clear wraps with the chips, after the last one, instead of
+        // taking a row or column of its own.
+        chipsContainer.appendChild(clearBtn);
 
         clearBtn.addEventListener('click', () => {
             selectedCategories.clear();

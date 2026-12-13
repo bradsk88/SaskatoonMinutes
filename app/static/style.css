@@ -404,6 +404,7 @@ nav {
 
 .filter-clear {
     flex-shrink: 0;
+    align-self: center;
     background: none;
     border: 1px solid var(--color-border);
     border-radius: 9999px;
@@ -2739,9 +2740,7 @@ footer a:hover {
 
     /* As icons the fourteen chips fit in two rows, so they show
        outright (ADR 0030). The chips share the label's row and wrap
-       inside it, rather than dropping under a lone "Filter:". Their
-       basis leaves no room beside them, so Clear wraps underneath
-       instead of taking a column from the chips. */
+       inside it, rather than dropping under a lone "Filter:". */
     .category-filter-bar .filter-chips {
         flex: 1 1 calc(100% - 4.5rem);
         min-width: 0;
