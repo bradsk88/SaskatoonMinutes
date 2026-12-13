@@ -11,6 +11,8 @@ re-renders the pages with **your working-tree templates** and **the data
 already on yxeminutes.ca**, then `driver.mjs` serves them and drives
 headless Chrome (click, run JS, screenshot).
 
+Changing how the site looks? The design rules are in `docs/DESIGN.md`.
+
 All paths are relative to the repo root.
 
 ## Prerequisites
